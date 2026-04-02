@@ -1,0 +1,73 @@
+\documentclass{article}
+\usepackage[legalpaper, portrait, margin=0.5in]{geometry}
+\usepackage {amsmath}
+\usepackage {amssymb}
+\usepackage {enumerate}
+
+\title{STAT260 Assignment 4}
+\author{Dryden Bryson}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\newpage
+\section*{Questions 1,2 \& 3:}
+We are given the following information:
+\begin{itemize}
+    \item $n=120$
+    \item $x=54$
+    \item $\hat{p}=\frac{54}{120}=0.45$
+    \item $\hat{q}=1-0.45=0.55$
+\end{itemize}
+
+\subsection*{Q1.}
+For a 93\% C.I we have that $\alpha = 0.07$ and thus $\alpha / 2 = 0.035$ from the statistical tables we have: 
+$$z_{alpha/2}=z_{0.035}=1.81$$
+Now we must compute the standard error as follows:
+$$\sqrt{\frac{0.45 \times  0.55}{120}}=0.04541\dots$$
+Now we construct the margin of error as follows:
+$$ME=1.81\times 0.04541=0.0821\dots$$
+Finally we have that our 93\% confidence interval is: $$\boxed{(0.3679,0.8179)}$$
+\subsection*{Q2.}
+For a 94\% C.I we have that $\alpha=0.06$ and thus $\alpha/2=0.03$ and then from the statistical table we have that: $$z_{\alpha/2}=z={0.04}=1.88$$
+Then we have that: $$n=0.45 \times 0.55 \times  \left(\frac{1.88}{0.02}\right)^{2}=2186.91$$
+And then finally rounding up we have: $$\boxed{2187}$$
+\subsection*{Q3.}
+We have the following:
+\begin{itemize}
+    \item $p=$ proportion of UVic grad students who participate in group study sessions regularly.
+    \item $H_{0}:p=0.5$ vs $H_{a}:p<0.5$
+    \item Test statistic: Under $H_{0}$ $$Z = \frac{\hat{p} - p_0}{\sqrt{p_0(1-p_0)/n}} \sim N(0,1)$$
+    We have that: $$\frac{\hat{p} - p_0}{\sqrt{p_0(1-p_0)/n}}=\frac{0.45 - 0.5}{\sqrt{0.5\times 0.5 / 120}}=-1.09544\dots$$\\
+    \item P value: $P(Z < -1.09544)=0.1379$\\
+    \item Since $0.1 < 0.1379$ there is little or no evidence against $H_{0}$
+    \item There is little to no evidence to conclude that fewer than half of all UVic graduate students participate in group study sessions regularly.
+\end{itemize}
+\newpage 
+\section*{Q4.}
+\begin{itemize}
+    \item We have $\mu$ as the parameter representing the true number of hours per week that graduate students study
+    \item We have the hypothesis: $$H_{0}:\mu = 50 \;\;\;\;\;\;\;\; H_{a}:\mu > 50$$
+    \item Since $n=100$ is large, by the CLT we have: $$Z=\frac{\bar{X}-\mu_{0}}{\sigma / \sqrt{n}}\sim N(0,1)\;\;\;\;\text{under}\;\;H_{0}$$
+    We have that: 
+    $$z=\frac{50.5-50}{8/\sqrt{100}}=0.625$$
+    \item For the right tailed test we have: $$P(Z>0.625)=1-P(Z<0.625)=1-0.7357=0.2643$$
+    \item Since $0.2643 > 0.1$ there is little to no evidence against $H_{0}$
+    $$\boxed{\text{We do not conclude that the mean study time exceeds 50 hours}}$$
+\end{itemize}
+
+\newpage
+\section*{Q5.}
+\begin{itemize}
+    \item The parameter $\mu$ represents the daily sales at the store (in hundreds of dollars)
+    \item For the left-tailed test we have the hypothesis: $$H_{0}:\mu = 180\;\;\;\;\;\;\;\;H_{a}:\mu < 180$$
+    \item We have the following statistic: $$t=\frac{\bar{X}-\mu_{0}}{s/\sqrt{n}}\;\;\;\;\text{Under  }H_{0}$$We have that:$$t=\frac{178.5-180}{15/\sqrt{16}}=-0.4$$
+    \item We use a t-test with 15 degrees of freedom for $P(T_{15}<-0.4)$ we have: $$0.258$$
+    \item Since the p value is large once again we have little to no evidence against $H_{0}$ and thus we do not conclude that the true daily sales are less then 180
+\end{itemize}
+
+\newpage
+
+
+\end{document}

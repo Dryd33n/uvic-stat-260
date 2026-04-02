@@ -1,0 +1,112 @@
+\documentclass{article}
+\usepackage[legalpaper, portrait, margin=0.5in]{geometry}
+\usepackage{graphicx}
+\usepackage {amsmath}
+\usepackage {fancyvrb}
+\usepackage {amssymb}
+\usepackage {enumerate}
+
+\title{STAT260 Assignment 3}
+\author{Dryden Bryson}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\newpage
+\section*{Q1.}
+The critical value for a confidence interval of 99\% is 2.575, using the given formula we can form a margin of error: 
+$$d=z_{\alpha/2}\frac{\sigma}{\sqrt{n}}=2.575\cdot \frac{4.5}{\sqrt{25}}=2.3175$$
+
+Thus with the given margin of error we have that the CI is $\mu \pm 2.3175$ or that: $$
+\boxed{\text{We can say that with a 99\% confidence that the true mean will fall between 9.6825 and 14.3175.}}$$
+\subsubsection*{b)}
+By taking the formula for the margin of error, we can re-arrange to find the minimum sample size: 
+$$d=z_{\alpha/2}\frac{\sigma}{\sqrt{n}}\;\;\rightarrow\;\;n=\left(\frac{z_{\alpha/2}\cdot \sigma}{d}\right)^{2}$$
+Since 95\% has a critical value of 1.96 we can plug in our values and find the minimum sample size:
+$$\left\lceil  \left(\frac{1.96 \cdot 4.5}{1}\right)^{2} \right\rceil=\boxed{78}$$
+
+\newpage
+\section*{Q2.}
+\subsection*{a)}
+Using the given information we can find the critical value of $t_{0.02/2,40-1}$ to be 2.423. Then we use the formula for margin of error to construct the interval as follows: 
+$$d=z_{\alpha/2}\frac{\sigma}{\sqrt{n}}=2.423\cdot \frac{8}{\sqrt{40}}=3.0649$$
+Thus we have that:
+$$\boxed{\text{We can say with 98\% confidence that the true mean will fall between 71.9351 and 78.0649}}$$
+
+\newpage
+\section*{Q3.}
+First let us compute the sample mean and sample standard deviation:
+\begin{itemize}
+    \item $\bar{x} = 241.5$
+    \item $s = 98.7259$
+\end{itemize}
+Since we are using a sample we will find $t_{0.05/2,15}$ which is 2.131, using this critical value we can compute the margin of error as follows:
+$$d=z_{\alpha/2}\frac{\sigma}{\sqrt{n}}=2.131\cdot \frac{98.7259}{\sqrt{16}}=52.5962$$ thus we have that:
+$$\boxed{\text{We can say with 95\% confidence that the true mean will fall between 188.9038 and 294.0962}}$$
+
+\newpage
+\section*{Q4.}
+Since $n\geq 30$ by the CLT we can say that the distribution of $X$ is approximately normal. We can say that: $$X\sim N(\mu=500,\,\sigma=\frac{\sigma}{\sqrt{n}}=2.5)$$
+\subsection*{a)}
+First we will standardize the value to use the normal distribution as follows: 
+$$Z = \frac{495-500}{2.5}=-2.00$$
+And thus:
+$$P(X < 495)=P(Z < -2.00)=\boxed{0.0228}$$
+\subsection*{b)}
+We simply need to compute the probability that $X<505$ and then we can subtract the lower bound in part a. So: 
+$$Z=\frac{505-500}{2.5}=2.00$$
+And then:
+$$P(X < 505 )= P(Z<2.00)=0.9772$$
+And finally subtracting the lower bound from the upper bound: 
+$$0.9772-0.0228=\boxed{0.9544}$$
+
+\newpage
+\section*{Q5.}
+\subsection*{a.}
+\begin{Verbatim}[frame=single]
+> meanX <- NULL
+> for (i in 1:1000) {
++     X <- rgamma(n = 200, shape = 3, scale = 2)   
++     meanX[i] <- mean(X)                           
++ }
+> 
+> hist(meanX,
++      main = "Sampling Distribution of X̄ (Gamma, α=3, β=2)",
++      xlab = "Sample Mean",
++      col = "steelblue",
++      border = "white",
++      breaks = 30)
+\end{Verbatim}
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.7\textwidth]{a3-q5-pA-Gamma-Distr.png}
+  \label{fig:myimage}
+\end{figure}
+This histogram has a shape similar to the normal curve.
+\subsection*{b.}
+\begin{Verbatim}[frame=single]
+> meanX <- NULL
+> 
+> for (i in 1:1000) {
++     X <- runif(n = 200, min = 0, max = 1)        # Uniform(0,1)
++     meanX[i] <- mean(X)
++ }
+\end{Verbatim}
+\newpage
+\subsection*{c.}
+\begin{Verbatim}[frame=single]
+> hist(meanX,
++      main = "Sampling Distribution of X̄ (Uniform(0,1))",
++      xlab = "Sample Mean",
++      col = "coral",
++      border = "white",
++      breaks = 30)
+\end{Verbatim}
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.7\textwidth]{a3-q5-pC-Uniform-Distr.png}
+  \label{fig:myimage1}
+\end{figure}
+This histogram has a shape similar to the normal curve.
+\end{document}

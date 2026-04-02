@@ -1,0 +1,133 @@
+\documentclass{article}
+\usepackage[legalpaper, portrait, margin=0.5in]{geometry}
+\usepackage {amsmath}
+\usepackage {amssymb}
+\usepackage {enumerate}
+\usepackage{fancyvrb}
+\usepackage{cancel}
+
+\title{STAT260 Assignment 2}
+\author{Dryden Bryson}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\newpage
+\section*{Q1.}
+\subsection*{a)}
+To begin we will: 
+\section*{a)}
+The probability that an employee does not plan to enroll is $0.7=1-0.3$, and we have twenty employees, thus: $$X \sim \text{Binomial}(n=20,\;p=0.7)$$
+We want to compute $P(X \geq 12)$ so: $$P(X \geq 12)= 1-P(X \leq 11)=1-0.1133=\boxed{0.8867}$$
+Let us now check using \texttt{R}: 
+\begin{Verbatim}[frame=single]
+> n <- 20
+> p <- 0.7
+> 1-pbinom(11, size=n,prob=p)
+[1] 0.8866685
+\end{Verbatim}
+\subsection*{b)}
+We need to compute $P(X\geq 15 \vert X \geq 12)=\frac{P(X\geq 15)}{P(X \geq 12)}$ since we already have the value of $P(X \geq 12)$ it remains to compute $P(X\geq 15)=1-P(X\leq 14)$ so: $$P(X\geq 15)=1-P(X\leq 15)=1-0.7625=0.4164$$
+Then finally we can compute $P(X\geq 15 \vert X \geq 12)$ as follows: $$P(X\geq 15 \vert X \geq 12)=\frac{P(X\geq 15)}{P(X \geq 12)}=\frac{0.4164}{0.8867}=\boxed{0.4696\dots}$$ Again we can check with \texttt{R}:
+\begin{Verbatim}[frame=single]
+> prob_ge_15 <- 1 - pbinom(14, size = n, prob = p)
+> prob_ge_12 <- 1 - pbinom(11, size = n, prob = p)
+> prob_ge_15 / prob_ge_12
+[1] 0.4695902
+\end{Verbatim}
+
+\newpage
+\section*{Q2.}
+We can model a random variable $X$ which represents the number of complaints recieved in a day using a poisson distribution as follows: 
+$$X\sim \text{Poisson}(\lambda=16)$$
+
+\subsection*{a)}
+We aim to compute $P(X\geq 20)$, we do this as follows: $$P(X\geq 20)=1-P(X\leq 19)=1-0.8122=\boxed{0.1878}$$
+We can then verify using \texttt{R}
+\begin{Verbatim}[frame=single]
+> lambda = 16
+> 1-ppois(19,lambda)
+[1] 0.1877515
+\end{Verbatim}
+
+\subsection*{b)}
+Let $Y =$ the number of days with at least 20 complaints in a span of 5 days. Then: $$P(Y\geq 1)=1-P(Y\leq 0 )$$
+From part a we know that the probability that a single day has more then 20 complaints, so we can compute that the probality that any days has less is $1-0.1878=0.8122$, then since the days are independent: $$P(Y\leq 0)=0.8122^{5}=0.3534$$, then finally: 
+$$P(Y\geq 1)=1-P(Y\leq 0)=1-0.3534=\boxed{0.6466}$$ 
+\newpage
+\section*{Q3.}
+First we will compute the indefinite integral: $$\begin{aligned}
+    \int \frac{3}{4}(x-3)(3-x)^{2}\;dx &= \frac{3}{4}\int(3-x)u\cdot \frac{du}{-2(3-x)}\;\;\;\; ;u=(3-x)^{2} \\
+    &= \frac{3}{4}\int\cancel{(3-x)}u\cdot \frac{du}{-2\cancel{(3-x)}} \\
+    &=-\frac{3}{8}\int u \;du\\
+    &=-\frac{3}{8}\frac{u^{2}}{2}\\
+    &=-\frac{3(3-x)^{4}}{16}
+\end{aligned}$$
+\subsection*{a)}
+Now we just need to evaluate our antiderivative between 2,3 since the function is not defined past 3. Let $u = 3-x$, so $du = -dx$ and $x-1 = 2-u$. Thus:
+$$\frac{3}{4}\int_0^1 (2u^2 - u^3) \, du = \frac{3}{4}\bigg[\frac{2u^3}{3} - \frac{u^4}{4}\bigg]^{1}_0$$
+$$=\frac{3}{4}\left(\frac{2}{3} - \frac{1}{4}\right)$$
+$$=\frac{3}{4} \cdot \frac{5}{12} = \boxed{\frac{5}{16}}$$
+\subsection*{b)}
+Since the PDF is not defined for $>3$, $x$ will never be greater then 4, so there is never a case where $x$ is greater then 2, and not greater then 4 thus the probability is: $$\boxed{1}$$
+\newpage
+\section*{Q4.}
+\subsection*{a)}
+We are trying to compute $\int_{2}^{2} f(x) dx$ but since the area of integration is 0, the probability is 0, thus we have for an answer: $$\boxed{P(X=2)=0}$$
+\subsection*{b)} To find the median we need to find the value of $m$ such that $P(X \leq m)=0.5$ to do that:
+
+$$\begin{aligned}
+    \int_{\sqrt{2}}^{m}x\;dx&=0.5\\
+    \big\vert_{\sqrt{2}}^{m} \frac{x^{2}}{2}&=0.5\\
+    \frac{m^{2}}{2}-\frac{\sqrt{2}^{2}}{2}\\
+    \frac{m^{2}}{2}&=1.5\\
+    m^{2}&=3\\
+    m&=\sqrt{3}
+\end{aligned}$$
+Thus we have that the median is $\boxed{3}$
+
+\newpage
+\section*{Q5.}
+\subsection*{a)}
+First we need to compute the $z$ scores given:
+\begin{itemize}
+    \item $X=5$: $$z_{1}=\frac{5-6.2}{1.5}=-0.8$$
+    \item $X=7$: $$z_{2}=\frac{7-6.2}{1.5}=0.53$$
+\end{itemize}
+Now using the tables we can compute: $$P(5\leq X \leq 7)=P(Z\leq 0.53) - P(Z\leq -0.8)=0.7019-0.2119=\boxed{0.49}$$
+\subsection*{b)}
+Since $n$ is large we can use the normal approximation of the binomial. We have that: 
+$$X\sim N(\mu,\sigma^{2})$$
+Where:
+\begin{itemize}
+    \item $\mu = n \cdot p=5894.92$
+    \item $\sigma = \sqrt{n \cdot p \cdot (1-p)}\approx 54.76$
+\end{itemize}
+Then approximating using continuity correction: 
+$$P(X\leq 5900)\approx P(Y\leq 5900.5)$$
+Where $Y\sim N(\mu,\sigma^{2})$, then using \texttt{R}:
+\begin{Verbatim}[frame=single]
+> n <- 12000
+> p <- 0.4912
+> mu <- n * p
+> sigma <- sqrt(n * p * (1 - p))
+> x <- 5900 + 0.5
+> pnorm(x, mean = mu, sd = sigma)
+[1] 0.5406
+\end{Verbatim}
+Thus we have that: $P(X\leq 5900)\approx \boxed{0.5406}$
+
+
+\newpage
+\section*{Q6.}
+Since we are modeling with an exponential distribution we have that our random variable $X$ which represents the waiting time, we have that: $$X\sim \text{Exp}(\lambda = 1/7)$$
+\subsection*{a)}
+To compute the probability of a exponential distribution we can use the pdf for an exponential distribution. We aim to calculate: $P(X\geq 10)$ so: $$P(X\geq 10)=e^{-\frac{1}{7}x}=e^{-\frac{10}{7}}=\boxed{0.2396}$$
+\subsection*{b)}
+We have to compute the following: $$P(X\geq 10 \vert X \geq 4)=\frac{P(X\geq 10)}{P(X\geq 4)}$$
+So we have that:
+$$P(X\geq 10 \vert X \geq 4)=\frac{e^{-\frac{10}{7}}}{e^{-\frac{4}{7}}}\approx \boxed{0.4243}$$
+
+
+\end{document}
